@@ -40,6 +40,19 @@ and file storage for product images/videos.
    give you a single SQL script to paste into **SQL Editor → New query → Run**,
    which creates the tables, security rules, and the `product-media` storage
    bucket in one go. (Comes in Phase 1.)
+5. **Keeping the project awake.** Supabase pauses Free-plan projects after about
+   a week with no database activity, and a project left paused for more than 90
+   days can no longer be restored from the dashboard. To prevent that,
+   `vercel.json` schedules a daily Vercel Cron Job that calls `/api/health`,
+   which reads one row from the database.
+   - It only runs on the **production** deployment, so production needs
+     `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set in
+     **Vercel → Project → Settings → Environment Variables**.
+   - To check it, open `https://<your-site>/api/health`. `"db":"ok"` means the
+     keep-alive is working. `"db":"error"` means the database can't be reached,
+     most often because the project is already paused: restore it from the
+     Supabase dashboard.
+   - Runs are listed under **Vercel → Project → Settings → Cron Jobs**.
 
 **➡️ Give me:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
 `SUPABASE_SERVICE_ROLE_KEY`.
